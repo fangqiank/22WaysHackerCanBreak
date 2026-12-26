@@ -2,6 +2,8 @@
 
 ![Architecture](architecture.svg)
 
+*🖱️ [打开交互式架构图](.archify/architecture-22ways-20261226-081531/22ways-architecture.html) — 支持动画、节点点击与源码跳转（克隆仓库后本地打开体验最佳）*
+
 22 个常见 Web 攻击手法（对应视频《22 Ways Hackers Can Break In》的 15 个类别、20+ 例子）的可交互教学 Demo。
 
 每个场景都有：
