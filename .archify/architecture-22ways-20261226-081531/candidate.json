@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "22 Ways 教学演示系统：一个 API 入口，mode 切换漏洞/修复",
+    "output": ".archify/architecture-22ways-20261226-081531/22ways-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "zh-CN",
+    "repository": {
+      "url": "https://github.com/fangqiank/22WaysHackerCanBreak",
+      "provider": "github",
+      "revision": "2c9b5ac6ff68485afa0fb14d337239cf5c20a668"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "learner",
+      "type": "external",
+      "label": "学习者",
+      "sublabel": "浏览器"
+    },
+    {
+      "id": "home",
+      "type": "frontend",
+      "label": "首页 · 22 张漏洞卡片",
+      "sublabel": "app/page.tsx",
+      "sources": [
+        {
+          "path": "app/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "type": "frontend",
+      "label": "演示页 · 攻击表单 + 🔴/🟢 对比",
+      "sublabel": "app/demo/[slug]/page.tsx",
+      "sources": [
+        {
+          "path": "app/demo/[slug]/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "evil",
+      "type": "frontend",
+      "label": "攻击者页 · 自动转账表单",
+      "sublabel": "app/evil/page.tsx",
+      "sources": [
+        {
+          "path": "app/evil/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "场景注册表 · 22 个场景",
+      "sublabel": "标题/原理/修复/run()/Result",
+      "sources": [
+        {
+          "path": "lib/vulns.tsx"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Catch-all Route Handler",
+      "sublabel": "/api/[vuln]?mode=vuln|fixed",
+      "sources": [
+        {
+          "path": "app/api/[vuln]/route.ts"
+        }
+      ]
+    },
+    {
+      "id": "memdb",
+      "type": "database",
+      "label": "内存数据库",
+      "sublabel": "用户/发票/评论/余额，重启即重置",
+      "sources": [
+        {
+          "path": "lib/db.ts"
+        }
+      ]
+    },
+    {
+      "id": "sandbox",
+      "type": "database",
+      "label": "demo-files 沙盒",
+      "sublabel": "路径穿越演示的读取目录",
+      "sources": [
+        {
+          "path": "demo-files/public-notes.txt"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "浏览器（不可信客户端）",
+      "wraps": [
+        "home",
+        "demo",
+        "evil"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Next.js 服务器（同一 Node 进程，教学隔离区）",
+      "wraps": [
+        "registry",
+        "api",
+        "memdb",
+        "sandbox"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "learner-home",
+      "from": "learner",
+      "to": "home",
+      "label": "浏览"
+    },
+    {
+      "id": "home-demo",
+      "from": "home",
+      "to": "demo",
+      "label": "选择场景"
+    },
+    {
+      "id": "demo-registry",
+      "from": "demo",
+      "to": "registry",
+      "label": "import 场景配置与 run()",
+      "variant": "dashed"
+    },
+    {
+      "id": "demo-api",
+      "from": "demo",
+      "to": "api",
+      "label": "fetch /api/[vuln]?mode=vuln|fixed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "evil-api",
+      "from": "evil",
+      "to": "api",
+      "label": "自动 POST 表单（无 CSRF token）",
+      "variant": "security"
+    },
+    {
+      "id": "api-memdb",
+      "from": "api",
+      "to": "memdb",
+      "label": "内存读写"
+    },
+    {
+      "id": "api-sandbox",
+      "from": "api",
+      "to": "sandbox",
+      "label": "readFile（穿越载荷）",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "mode 切换机制",
+      "items": [
+        "同一个接口按 ?mode 参数走 vuln（攻击真实生效）或 fixed（拦截）分支",
+        "对比两次响应即可看清漏洞与修复差异"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "教学隔离",
+      "items": [
+        "漏洞写法仅存在于 vuln 分支，仓库公开但声明仅供学习",
+        "内存态无持久化；路径穿越读取被限制在项目根目录内",
+        "SQL/命令/供应链/Prompt 注入为模拟演示，不碰真库、真 shell、真包"
+      ]
+    }
+  ]
+}

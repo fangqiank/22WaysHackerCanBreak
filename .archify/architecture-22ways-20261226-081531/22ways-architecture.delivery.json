@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "eb29ccde-5954-46d8-a665-290c62f4055f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\myProj\\React\\22WaysHackerCanBreak\\.archify\\architecture-22ways-20261226-081531\\candidate.json",
+  "output": "E:\\myProj\\React\\22WaysHackerCanBreak\\.archify\\architecture-22ways-20261226-081531\\22ways-architecture.html",
+  "specification": {
+    "sha256": "ae34dbcb0887358bb571c833b65b37e035acce025c26da19beea73f46c31920a",
+    "bytes": 4567
+  },
+  "artifact": {
+    "sha256": "116e571f48791b03f2769ee1ba651e67ba8ad400b5c08d1525c28f23008700f6",
+    "bytes": 957995
+  }
+}
